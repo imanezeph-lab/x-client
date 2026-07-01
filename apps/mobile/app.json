@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "X Client",
+    "slug": "x-client",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.xclient.app",
+      "buildNumber": "1.0.0",
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "Allow saving tweets as images to your photo library.",
+        "NSMicrophoneUsageDescription": "Allow voice tweets and voice messages."
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.xclient.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c5e25923-585c-4b65-b0e4-3644e70276e7"
+      }
+    },
+    "plugins": [],
+    "owner": "s1rxv"
+  }
+}

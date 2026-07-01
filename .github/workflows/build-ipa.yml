@@ -1,0 +1,56 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/mobile/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: apps/mobile/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          cd apps/mobile
+          npm install --legacy-peer-deps
+
+      - name: Install EAS CLI
+        run: npm install -g eas-cli
+
+      - name: Build IPA via EAS
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          cd apps/mobile
+          npx eas build --platform ios --profile sideload --non-interactive --wait 2>&1 | tee build.log
+
+      - name: Extract build ID and download IPA
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          cd apps/mobile
+          BUILD_URL=$(grep -oP 'https://expo.dev/accounts/[^/]+/projects/[^/]+/builds/[^[:space:]]+' build.log | head -1)
+          BUILD_ID=$(echo "$BUILD_URL" | grep -oP '[^/]+$')
+          if [ -n "$BUILD_ID" ]; then
+            npx eas build:download "$BUILD_ID" --output ./x-client.ipa --platform ios
+          else
+            echo "Could not extract build ID from log"
+            exit 1
+          fi
+
+      - name: Upload IPA as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-client-ipa
+          path: apps/mobile/x-client.ipa

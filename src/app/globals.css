@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --accent: #1d9bf0;
+  --accent-hover: #1a8cd8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+  }
+}
+
+html {
+  height: 100%;
+  font-family: var(--font-family);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family);
+  height: 100%;
+}
+
+.theme-twitter-blue {
+  --accent: #1d9bf0;
+  --accent-hover: #1a8cd8;
+}
+
+[dir="ltr"] {
+  direction: ltr;
+}
+
+.reader-mode .tweet-content {
+  font-size: 1.25rem;
+  line-height: 1.75;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+/* Edge-to-edge disabled */
+.no-edge-to-edge .timeline-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Disable video layer captions */
+.no-video-captions video::cue {
+  display: none !important;
+}
+
+/* Highest quality images */
+.highest-quality img {
+  image-rendering: auto !important;
+  -ms-interpolation-mode: bicubic !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
