@@ -3,6 +3,7 @@
 # dependencies
 /node_modules
 apps/mobile/node_modules
+server/node_modules
 /.pnp
 .pnp.*
 .yarn/*
